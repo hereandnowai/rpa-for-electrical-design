@@ -1,0 +1,6 @@
+{
+  "name": "RPA for Electrical Design",
+  "description": "An AI-powered dashboard from HERE AND NOW AI to automate electrical design tasks like component selection and drawing generation.",
+  "requestFramePermissions": [],
+  "prompt": ""
+}

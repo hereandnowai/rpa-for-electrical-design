@@ -1,0 +1,342 @@
+:root {
+    --bg-color: #003333;
+    --panel-bg-color: #004040;
+    --border-color: #005a5a;
+    --text-color: #e0e0e0;
+    --primary-color: #FFDF00;
+    --primary-hover-color: #e6c600;
+    --success-color: #28a745;
+    --warning-color: #ffc107;
+    --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    padding: 2rem;
+}
+
+#app-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100vh - 4rem);
+}
+
+header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+header .header-logo {
+    max-width: 300px;
+    margin-bottom: 0.5rem;
+}
+
+header p {
+    font-style: italic;
+    color: var(--primary-color);
+}
+
+main {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    flex-grow: 1;
+}
+
+@media (min-width: 992px) {
+    main {
+        grid-template-columns: 400px 1fr;
+    }
+    #results-panel {
+        grid-column: 1 / -1;
+    }
+}
+
+
+.panel {
+    background-color: var(--panel-bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.panel.hidden {
+    display: none;
+}
+
+.panel h2, .panel h3 {
+    color: var(--text-color);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.panel h2 i, .panel h3 i {
+    margin-right: 0.75rem;
+    color: var(--primary-color);
+}
+
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+}
+
+/* File Upload */
+.file-upload-label {
+    display: flex;
+    align-items: center;
+    padding: 12px 15px;
+    background-color: #003333;
+    border: 2px dashed var(--border-color);
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+.file-upload-label:hover {
+    background-color: #002b2b;
+    border-color: var(--primary-color);
+}
+
+.file-upload-label i {
+    margin-right: 10px;
+    color: var(--primary-color);
+}
+
+#spec-file-upload {
+    display: none;
+}
+
+/* Select Dropdown */
+.select-wrapper {
+    position: relative;
+}
+
+#template-select {
+    width: 100%;
+    padding: 12px;
+    background-color: #003333;
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    cursor: pointer;
+}
+
+.select-wrapper::after {
+    content: '\f078';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    color: var(--primary-color);
+}
+
+/* Checkboxes */
+.checkbox-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    cursor: pointer;
+}
+
+.checkbox-group input {
+    margin-right: 10px;
+    accent-color: var(--primary-color);
+}
+
+/* Button */
+#start-automation-btn {
+    width: 100%;
+    padding: 15px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #004040;
+    background-color: #888;
+    border: none;
+    border-radius: 5px;
+    cursor: not-allowed;
+    transition: background-color 0.3s, transform 0.2s, color 0.3s;
+    opacity: 0.6;
+}
+
+#start-automation-btn.enabled {
+    background-color: var(--primary-color);
+    opacity: 1;
+    cursor: pointer;
+}
+
+#start-automation-btn.enabled:hover {
+    background-color: var(--primary-hover-color);
+    transform: translateY(-2px);
+}
+
+#start-automation-btn i {
+    margin-right: 8px;
+}
+
+/* Progress Log */
+#progress-log {
+    background-color: #002b2b;
+    color: #f0f0f0;
+    padding: 1rem;
+    border-radius: 5px;
+    height: 300px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.9rem;
+    border: 1px solid var(--border-color);
+}
+
+/* Spinner */
+.spinner-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+}
+
+.spinner {
+    border: 4px solid var(--border-color);
+    border-top: 4px solid var(--primary-color);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Results Panel */
+#bom-output {
+    overflow-x: auto;
+}
+
+.bom-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1.5rem;
+}
+
+.bom-table th, .bom-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.bom-table th {
+    background-color: #003333;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.bom-table tbody tr:hover {
+    background-color: #005050;
+}
+
+.bom-table tbody tr.substituted {
+    background-color: rgba(255, 223, 0, 0.1);
+}
+
+.bom-table tbody tr.substituted td:last-child::before {
+    content: '⚠️ ';
+    color: var(--warning-color);
+}
+
+
+.download-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.download-buttons button {
+    padding: 10px 15px;
+    background-color: var(--success-color);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.download-buttons button:hover {
+    background-color: #218838;
+}
+
+.download-buttons button i {
+    margin-right: 8px;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 2rem 0 1rem 0;
+    margin-top: 2rem;
+    border-top: 1px solid var(--border-color);
+    color: #aaa;
+    font-size: 0.9rem;
+}
+
+.social-links {
+    margin-bottom: 1rem;
+}
+
+.social-links a {
+    color: var(--text-color);
+    margin: 0 10px;
+    font-size: 1.5rem;
+    transition: color 0.3s;
+}
+
+.social-links a:hover {
+    color: var(--primary-color);
+}
+
+.contact-info p {
+    margin-bottom: 0.25rem;
+}
+
+.contact-info a {
+    color: #ccc;
+    text-decoration: none;
+}
+
+.contact-info a:hover {
+    color: var(--primary-color);
+    text-decoration: underline;
+}
+
+.contact-info .copyright {
+    margin-top: 1rem;
+    font-size: 0.85em;
+    font-style: italic;
+    color: #888;
+}

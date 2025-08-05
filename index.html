@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HERE AND NOW AI - Electrical Design Automation</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="index.css">
+    <link rel="icon" href="https://raw.githubusercontent.com/hereandnowai/images/refs/heads/main/logos/favicon-logo-with-name.png">
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+    <div id="app-container">
+        <header>
+            <img src="https://raw.githubusercontent.com/hereandnowai/images/refs/heads/main/logos/HNAI%20Title%20-Teal%20%26%20Golden%20Logo%20-%20DESIGN%203%20-%20Raj-07.png" alt="HERE AND NOW AI Logo" class="header-logo">
+            <p>designed with passion for innovation</p>
+        </header>
+
+        <main>
+            <div class="panel" id="config-panel">
+                <h2><i class="fa-solid fa-sliders"></i> Configuration</h2>
+                <div class="form-group">
+                    <label for="spec-file-input">1. Upload Project Specs</label>
+                    <label for="spec-file-upload" class="file-upload-label">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        <span id="file-name-display">Click to upload (.xls, .csv, .json)</span>
+                    </label>
+                    <input type="file" id="spec-file-upload" accept=".xls,.xlsx,.csv,.json">
+                </div>
+
+                <div class="form-group">
+                    <label for="template-select">2. Select Drawing Template</label>
+                    <div class="select-wrapper">
+                      <select id="template-select">
+                          <option value="Control Panel Layout">Control Panel Layout</option>
+                          <option value="Wiring Diagram">Wiring Diagram</option>
+                          <option value="Distribution Board Schedule">Distribution Board Schedule</option>
+                      </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>3. Choose Automation Tasks</label>
+                    <div class="checkbox-group">
+                        <label>
+                            <input type="checkbox" id="task-bom" checked> Auto-Component Selection & BoM
+                        </label>
+                        <label>
+                            <input type="checkbox" id="task-drawing" checked> Auto-Drawing Generation
+                        </label>
+                    </div>
+                </div>
+                
+                <button id="start-automation-btn" disabled>
+                    <i class="fa-solid fa-robot"></i> Start Automation
+                </button>
+            </div>
+
+            <div class="panel" id="progress-panel">
+                <h2><i class="fa-solid fa-cogs"></i> Automation Progress</h2>
+                <pre id="progress-log">Awaiting configuration to start the process...</pre>
+                <div id="spinner" class="spinner-container hidden">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+
+            <div class="panel hidden" id="results-panel">
+                <h2><i class="fa-solid fa-file-invoice"></i> Results & Downloads</h2>
+                <h3>Bill of Materials (BoM)</h3>
+                <div id="bom-output"></div>
+                <div class="download-buttons">
+                    <button id="download-bom-btn"><i class="fa-solid fa-download"></i> Download BoM (.csv)</button>
+                    <button id="download-pdf-btn"><i class="fa-solid fa-download"></i> Download Drawing (.pdf)</button>
+                    <button id="download-dwg-btn"><i class="fa-solid fa-download"></i> Download CAD File (.dwg)</button>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="social-links">
+                <a href="https://hereandnowai.com/blog" target="_blank" aria-label="Blog"><i class="fas fa-blog"></i></a>
+                <a href="https://www.linkedin.com/company/hereandnowai/" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://instagram.com/hereandnow_ai" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://github.com/hereandnowai" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://x.com/hereandnow_ai" target="_blank" aria-label="X"><i class="fab fa-x-twitter"></i></a>
+                <a href="https://youtube.com/@hereandnow_ai" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            </div>
+            <div class="contact-info">
+                <p>HERE AND NOW AI - Artificial Intelligence Research Institute</p>
+                <p><a href="mailto:info@hereandnowai.com">info@hereandnowai.com</a> | <a href="tel:+919962961000">+91 996 296 1000</a></p>
+                 <p>&copy; 2024 HERE AND NOW AI. All Rights Reserved.</p>
+                 <p class="copyright">Developed by Sai [ AI Products Engineering Team ]</p>
+            </div>
+        </footer>
+    </div>
+
+    <script type="importmap">
+    {
+      "imports": {
+        "@google/genai": "https://esm.sh/@google/genai@^0.14.0"
+      }
+    }
+    </script>
+    <script type="module" src="index.tsx"></script>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
